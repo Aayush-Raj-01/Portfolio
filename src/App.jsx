@@ -12,7 +12,7 @@ function App() {
   const [isLoading,setIsLoading] = useState(true);
 
   useEffect(()=>{
-      setTimeout( () =>{
+      const timer = setTimeout( () =>{
         setIsLoading(false);
       },2000)
 
