@@ -1,34 +1,4 @@
-/* --- 1. THE DEFAULT STATE --- */
-.dynamic-perspective {
-  color: transparent; 
-  -webkit-text-stroke: 2px #FC7906; 
-  
-  /* When the mouse leaves, smoothly snap back to normal */
-  transition: text-shadow 0.4s ease-out, transform 0.4s ease-out;
-  text-shadow: none;
-  transform: translate(0, 0);
-}
-
-/* --- 2. THE REACTIVE HOVER STATE --- */
-.dynamic-perspective.is-active {
-  /* TURN OFF transition while hovering so it perfectly sticks to the mouse with zero lag! */
-  transition: none; 
-  
-  /* Pull the front face slightly opposite of the shadow for extra 3D pop */
-  transform: translate(calc(var(--x) * -0.5), calc(var(--y) * -0.5));
-  
-  /* Stack the shadows using our dynamic X and Y coordinates! */
-  text-shadow: 
-    calc(var(--x) * 1) calc(var(--y) * 1) 0 #FC7906,
-    calc(var(--x) * 2) calc(var(--y) * 2) 0 #FC7906,
-    calc(var(--x) * 3) calc(var(--y) * 3) 0 #FC7906,
-    calc(var(--x) * 4) calc(var(--y) * 4) 0 #FC7906,
-    calc(var(--x) * 5) calc(var(--y) * 5) 0 #FC7906,
-    calc(var(--x) * 6) calc(var(--y) * 6) 0 #FC7906,
-    calc(var(--x) * 7) calc(var(--y) * 7) 0 #FC7906,
-    calc(var(--x) * 8) calc(var(--y) * 8) 0 #FC7906,
-    calc(var(--x) * 9) calc(var(--y) * 9) 0 #FC7906,
-    calc(var(--x) * 10) calc(var(--y) * 10) 0 #FC7906,
-    /* The final blurry shadow layer at the bottom of the block */
-    calc(var(--x) * 12) calc(var(--y) * 12) 20px rgba(252, 121, 6, 0.5);
+.mephoto {
+    width: clamp(150px, 45vw, 400px);
+    height: clamp(200px, 65vw, 600px);
 }

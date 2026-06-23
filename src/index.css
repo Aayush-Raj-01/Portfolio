@@ -16,12 +16,13 @@
     /* 4. Best practice: Tells the browser to show a fallback font until this one loads */
     font-display: swap;
 }
+
 @font-face {
     /* 1. Name your font (you will use this name later) */
     font-family: 'lenda';
 
     /* 2. Point to the file in your src/font folder */
-    src: url('./font/lenda.woff2') format('woff2');
+    src: url('./font/lendaa3.woff2') format('woff2');
 
     /* 3. Define its weight and style */
     font-weight: 400;
@@ -67,7 +68,7 @@ body {
     font-family: 'dtgetai';
     border: 1.5px solid white;
     -webkit-text-fill-color: #b4b4b4;
-    background: linear-gradient(135deg, #dc5c0060 0%, #070500cc 50%);
+    background: linear-gradient(135deg, #dc5c0060 0%, #070500cc 70%);
 
     /* 2. The Frosted Blur Effect */
     backdrop-filter: blur(10px);
@@ -121,17 +122,3 @@ body {
 
 }
 
-
-.name {
-    font-family: "lenda";
-    font-size: clamp(10px, 10vw, 300px);
-    background-image: url('./assets/orange_gradient.png');
-    background-size: 90% 20%;
-    background-position: center;
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent; 
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0px 0px 10px rgba(0, 0, 0, 1)); 
-}
