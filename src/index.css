@@ -32,6 +32,9 @@
     /* 4. Best practice: Tells the browser to show a fallback font until this one loads */
     font-display: swap;
 }
+html {
+  scroll-behavior: smooth;
+}
 
 .noai {
     font-family: "Fjalla one";
@@ -64,6 +67,7 @@ body {
 }
 
 .nave {
+
     font-weight: bolder;
     font-family: 'dtgetai';
     border: 1.5px solid white;
@@ -118,7 +122,36 @@ body {
 .nav-button-text:hover {
     -webkit-text-fill-color: rgb(245, 114, 0);
     text-shadow: 2px 2px 0px #000000;
-    font-size: 110%;
+    transform: scale(1.1);
 
 }
+@media (max-width: 800px) {
+    /* 2. Shrink the text and button spacing */
+    .nav-button-text {
+        font-size: 0.75rem; /* Much smaller text for mobile */
+        padding: 6px 10px;
+    }
 
+    /* 3. Shrink the gummy pill so it fits the new smaller text */
+    .sliding-gummy-pill {
+        height: 32px; 
+    }
+}
+@media (max-width: 500px) {
+    /* 1. Shrink the glass container padding and gap */
+    .nave {
+        gap: 0rem; 
+        padding: 4px 10px;
+    }
+
+    /* 2. Shrink the text and button spacing */
+    .nav-button-text {
+        font-size: 0.60rem; /* Much smaller text for mobile */
+        padding: 6px 10px;
+    }
+
+    /* 3. Shrink the gummy pill so it fits the new smaller text */
+    .sliding-gummy-pill {
+        height: 32px; 
+    }
+}

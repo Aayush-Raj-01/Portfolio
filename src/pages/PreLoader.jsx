@@ -10,7 +10,7 @@ const PreLoader = () => {
   return (
     <>
       <motion.div
-        className="absolute inset-0 z-10 flex items-center justify-center"
+        className="absolute inset-0 z-50 flex items-center justify-center"
         exit={{
           opacity: 0,
           transition: {
@@ -26,9 +26,9 @@ const PreLoader = () => {
           </span>
         </div>
       </motion.div>
-      <motion.div className="fixed inset-0 z-5 flex">
+      <motion.div className="fixed inset-0 z-35 flex">
         {[...Array(8)].map((_, i) => (
-          <motion.div key={i} className="flex-1 bg-gradient-to-b from-[#ff8c00] to-[#0D0D0D]"
+          <motion.div key={i} className="flex-1 bg-gradient-to-b from-[#ff7b00] to-[#0D0D0D]"
             exit={{
               y: "-105%",
               transition: {
@@ -40,7 +40,7 @@ const PreLoader = () => {
           </motion.div>
         ))}
       </motion.div>
-      <motion.div className="fixed inset-0 z-2 flex">
+      <motion.div className="fixed inset-0 z-32 flex">
         {[...Array(8)].map((_, i) => (
           <motion.div key={i} className="flex-1 bg-[#0D0D0D]"
             exit={{

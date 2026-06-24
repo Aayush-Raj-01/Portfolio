@@ -1,7 +1,15 @@
-export default function About() {
+import React from 'react'
+import { motion } from 'framer-motion';
+
+const About = () => {
   return (
-    <h1 className="text-4xl font-bold text-green-600">
-      About Page
-    </h1>
+    <section id="about">
+      <h1>ABOUT</h1>
+      <div>lorem1000</div>
+
+
+    </section>
   )
 }
+
+export default About

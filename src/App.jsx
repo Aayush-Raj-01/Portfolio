@@ -20,9 +20,9 @@ function App() {
   },[])
   return (
     <>
-  {/* <AnimatePresence mode="wait">
+  <AnimatePresence mode="wait">
   {isLoading && <PreLoader />}
-</AnimatePresence> */}
+</AnimatePresence>
       <Navbar />
 
       <Routes>
