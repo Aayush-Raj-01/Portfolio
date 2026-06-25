@@ -32,8 +32,9 @@
     /* 4. Best practice: Tells the browser to show a fallback font until this one loads */
     font-display: swap;
 }
+
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 .noai {
@@ -125,33 +126,56 @@ body {
     transform: scale(1.1);
 
 }
+
 @media (max-width: 800px) {
+
     /* 2. Shrink the text and button spacing */
     .nav-button-text {
-        font-size: 0.75rem; /* Much smaller text for mobile */
+        font-size: 0.75rem;
+        /* Much smaller text for mobile */
         padding: 6px 10px;
     }
 
     /* 3. Shrink the gummy pill so it fits the new smaller text */
     .sliding-gummy-pill {
-        height: 32px; 
+        height: 32px;
     }
 }
+
 @media (max-width: 500px) {
+
     /* 1. Shrink the glass container padding and gap */
     .nave {
-        gap: 0rem; 
+        gap: 0rem;
         padding: 4px 10px;
     }
 
     /* 2. Shrink the text and button spacing */
     .nav-button-text {
-        font-size: 0.60rem; /* Much smaller text for mobile */
+        font-size: 0.60rem;
+        /* Much smaller text for mobile */
         padding: 6px 10px;
     }
 
     /* 3. Shrink the gummy pill so it fits the new smaller text */
     .sliding-gummy-pill {
-        height: 32px; 
+        height: 32px;
     }
+}
+
+
+/* About PAGE */
+.abtxt {
+    font-size: clamp(10px, 5vw, 400px);
+    line-height: 0.9 !important;
+    margin-bottom: 30px;
+
+}
+.abptxt {
+    font-size: clamp(10px, 2.8vw, 400px);
+}
+.hitxt {
+    margin-top: -1.5rem;
+    margin-bottom: -0.7rem;
+    margin-right: clamp(0.1px,0.5vw,100px);
 }

@@ -34,10 +34,29 @@ const Navbar = () => {
     }
 
     // Move the pill whenever the activeTab changes
-    useEffect(() => {
-        const timer = setTimeout(movePill, 10);
-        return () => clearTimeout(timer);
-    }, [activeTab]);
+useEffect(() => {
+    // 1. First, move the pill whenever the activeTab changes
+    movePill();
+
+    // 2. Add the Scroll-Spy logic inside the same effect
+    const handleScroll = () => {
+        const sections = navItems.map(item => item.id);
+        for (const id of sections) {
+            const element = document.getElementById(id);
+            if (element) {
+                const rect = element.getBoundingClientRect();
+                // If section is in the top half of the screen
+                if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
+                    if (activeTab !== id) setActiveTab(id);
+                    break; 
+                }
+            }
+        }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+}, [activeTab]); // Now both pill movement and scroll-spy stay synced
 
     useEffect(() => {
         window.addEventListener('resize', movePill);
@@ -87,7 +106,7 @@ const Navbar = () => {
 
     return (
         // Added pt-6 instead of py-4 to give it a bit more breathing room at the top
-        <nav className="fixed top-0 left-0 w-full z-50 flex justify-center pt-6 pb-4">
+        <nav className="fixed top-0 left-0 w-full z-30 flex justify-center pt-6 pb-4">
             <div ref={navRef} className="flex gap-4 px-4 py-2 rounded-full nave relative backdrop-blur-md bg-neutral-950/40 border border-white/5">
                 
                 {/* The Sliding Gummy Pill */}

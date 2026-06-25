@@ -1,6 +1,6 @@
 .mephoto {
     width: clamp(150px, 45vw, 400px);
-    height: clamp(200px, 65vw, 600px);
+    height: clamp(300px, 66vw, 900px);
 }
 .homepos{
     transform: translateY(clamp(10px, 6vw, 100px));
