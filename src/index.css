@@ -37,6 +37,17 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Hide scrollbar for Chrome, Safari and Opera */
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+* {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
 .noai {
     font-family: "Fjalla one";
     background-size: auto 200%;
@@ -47,6 +58,8 @@ body {
     min-height: 100vh;
     margin: 0;
     background-color: #111111;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
 }
 
 @keyframes flow {
@@ -68,23 +81,25 @@ body {
 }
 
 .nave {
-
     font-weight: bolder;
     font-family: 'dtgetai';
-    border: 1.5px solid white;
+    
+    /* 1. Modern Glassmorphism Background */
+    background: rgba(10, 10, 10, 0.5);
+    
+    /* 2. Premium Frosted Blur */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    
+    /* 3. Thin, elegant glass edge */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    
+    /* 4. Soft subtle shadow, NO harsh inset */
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    
+    /* Text */
     -webkit-text-fill-color: #b4b4b4;
-    background: linear-gradient(135deg, #dc5c0060 0%, #070500cc 70%);
-
-    /* 2. The Frosted Blur Effect */
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    /* For older Safari versions */
-
-    /* 3. The Glass Edge (White border at 10% opacity) */
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: inset -1px 0px 5px 5px rgba(0, 0, 0, 0.5);
-    text-shadow: 0px 0px 10px rgba(7, 6, 6, 0.532);
-
+    text-shadow: 0px 0px 10px rgba(0, 0, 0, 0.8);
 }
 
 /* --- THE SLIDING PILL --- */
@@ -96,12 +111,10 @@ body {
     /* Centering */
     top: 50%;
     transform: translateY(-50%);
-    /* The Orange Gradient and Gummy Shadows */
-    background: linear-gradient(135deg, rgb(255, 106, 0) 0%, rgb(8, 7, 3) 100%);
-    box-shadow:
-        0 0 0 4px rgba(0, 0, 0, 0.3),
-        0 8px 16px rgb(0, 0, 0);
-
+    /* The Glowing Orange Gradient */
+    background: linear-gradient(135deg, #ff6a00 0%, #ff3b00 100%);
+    /* Premium glow instead of hard shadow */
+    box-shadow: 0 0 20px rgba(255, 106, 0, 0.5);
 }
 
 /* --- THE TEXT LINKS --- */
@@ -171,11 +184,15 @@ body {
     margin-bottom: 30px;
 
 }
+.sesyear{
+    font-size: clamp(10px, 5vw, 400px) !important;
+}
+
 .abptxt {
     font-size: clamp(10px, 2.8vw, 400px);
 }
 .hitxt {
     margin-top: -1.5rem;
-    margin-bottom: -0.7rem;
+    margin-bottom: clamp(-1000px,-1.2vw,-9px);
     margin-right: clamp(0.1px,0.5vw,100px);
 }

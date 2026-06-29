@@ -1,35 +1,58 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
+import { useEffect, useState, useRef } from "react";
+import { AnimatePresence } from "framer-motion";
+
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Projects from "./pages/Projects";
 import PreLoader from "./pages/PreLoader";
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { AnimatePresence } from "framer-motion";
-import Navbar from "./Navbar"
+import Navbar from "./Navbar";
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const location = useLocation();
+  const prevPathRef = useRef(null);
 
+  useEffect(() => {
+    const isCurrentlyProjects = location.pathname.startsWith('/projects');
+    const wasProjects = prevPathRef.current ? prevPathRef.current.startsWith('/projects') : null;
 
-  
-  const [isLoading,setIsLoading] = useState(true);
+    if (wasProjects === null) {
 
-  useEffect(()=>{
-      const timer = setTimeout( () =>{
-        setIsLoading(false);
-      },2000)
+      setIsLoading(true);
+      const timer = setTimeout(() => setIsLoading(false), 2000);
+      prevPathRef.current = location.pathname;
+      return () => clearTimeout(timer);
+    } else if (isCurrentlyProjects !== wasProjects) {
 
-       return () => clearTimeout(timer);
-  },[])
+      setIsLoading(true);
+      const timer = setTimeout(() => setIsLoading(false), 2000);
+      prevPathRef.current = location.pathname;
+      return () => clearTimeout(timer);
+    } else {
+
+      setIsLoading(false);
+      prevPathRef.current = location.pathname;
+    }
+  }, [location.pathname]);
+
   return (
     <>
-  <AnimatePresence mode="wait">
-  {isLoading && <PreLoader />}
-</AnimatePresence>
+
+      <AnimatePresence mode="wait">
+        {isLoading && <PreLoader key="preloader" />}
+      </AnimatePresence>
+
       <Navbar />
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:tab" element={<Projects />} />
+        
+        {/* Catch-all route for unknown URLs */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
   );

@@ -1,0 +1,19 @@
+Roadmap Generator App | https://github.com/Aayush-Raj-01/Study-app | AI-powered roadmap generator built to explore API integration, dynamic content generation, and modern React development.
+
+Web Developments | https://github.com/Aayush-Raj-01/Web-Develepments | Frontend projects created while learning HTML, CSS, JavaScript, React, Tailwind CSS, animations, and responsive UI design.
+
+Python Small Projects | https://github.com/Aayush-Raj-01/Python-Small-Project | Collection of beginner Python projects focused on programming fundamentals, automation, and problem-solving.
+
+CODSOFT | https://github.com/Aayush-Raj-01/CODSOFT | Solutions and projects completed during the CodSoft internship to strengthen programming and development skills.
+
+Python | https://github.com/Aayush-Raj-01/Python | Collection of Python applications including OpenCV projects, API integrations, quizzes, automation tools, and programming experiments.
+
+My First API | https://github.com/Aayush-Raj-01/my-first-api | Backend learning project built to understand REST APIs, request handling, and API development fundamentals.
+
+C++ Small Projects | https://github.com/Aayush-Raj-01/C-plus-plus-small-project | Mini C++ projects built to strengthen object-oriented programming, logic building, and core programming concepts.
+
+AI Learning | https://github.com/Aayush-Raj-01/Ai-learning | Repository documenting my journey in AI and Machine Learning through experiments, tutorials, and hands-on implementations.
+
+C Small Projects | https://github.com/Aayush-Raj-01/C-Small-Project | Practice projects built while learning C programming, data structures, and low-level programming fundamentals.
+
+Web Development | https://github.com/Aayush-Raj-01/Web-Development | Collection of web development practice projects exploring frontend fundamentals, responsive layouts, and modern JavaScript concepts.

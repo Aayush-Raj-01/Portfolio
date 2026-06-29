@@ -1,0 +1,91 @@
+C
+C++
+Java
+Python
+
+JavaScript
+TypeScript
+
+HTML5
+CSS3
+SASS
+Bootstrap
+Tailwind CSS
+
+React.js
+Next.js
+Framer Motion
+GSAP
+
+Node.js
+Express.js
+REST API
+GraphQL
+Socket.IO
+WebSockets
+JWT
+Prisma
+
+MongoDB
+MySQL
+PostgreSQL
+Firebase
+Supabase
+
+Git
+GitHub
+GitHub Actions
+CI/CD
+
+Cloud Computing
+AWS
+Azure
+Google Cloud
+
+Frontend Development
+Backend Development
+Full Stack Development
+Web Development
+Responsive Design
+
+UI Design
+UX Design
+Figma
+
+Adobe Photoshop
+Adobe After Effects
+Premiere Pro
+DaVinci Resolve
+Blender
+3D Modeling
+3D Animation
+3D Rendering
+Motion Graphics
+VFX
+Video Editing
+Photo Editing
+Color Grading
+Sound Design
+Thumbnail Design
+Content Creation
+
+Artificial Intelligence
+Machine Learning
+Deep Learning
+Computer Vision
+OCR
+Generative AI
+LLMs
+Prompt Engineering
+RAG
+Automation
+Web Scraping
+Socket Programming
+
+Data Structures & Algorithms
+Object-Oriented Programming
+Software Engineering
+Design Patterns
+Problem Solving
+Competitive Programming
+LeetCode

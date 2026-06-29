@@ -1,9 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'; 
 import "./Homec.css"
 import About from './About'
-import { motion } from 'framer-motion';
-
-// PNGS
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import myProfileImage from '../assets/me.png';
 import myProfilename from '../assets/name.png';
 import myProfilenamestroke from '../assets/name_stroke.png';
@@ -21,9 +19,21 @@ const cornerCoordinates = [
 
 export default function Home() {
 
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  
-  // THE FIX: The reference that represents the entire screen area
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const smoothConfig = { stiffness: 50, damping: 20, mass: 1 };
+  const smoothX = useSpring(mouseX, smoothConfig);
+  const smoothY = useSpring(mouseY, smoothConfig);
+
+  const nameSolidX = useTransform(smoothX, v => v * -1);
+  const nameSolidY = useTransform(smoothY, v => v * -1);
+
+  const photoX = useTransform(smoothX, v => v * 0.5);
+  const photoY = useTransform(smoothY, v => (v * 0.5) - 120);
+
+  const nameStrokeX = useTransform(smoothX, v => v * 0.2);
+  const nameStrokeY = useTransform(smoothY, v => v * 0.2);
   const constraintsRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -31,11 +41,13 @@ export default function Home() {
     const centerY = window.innerHeight / 2;
     const moveX = (e.clientX - centerX) / 40; 
     const moveY = (e.clientY - centerY) / 40;
-    setMousePos({ x: moveX, y: moveY });
+    mouseX.set(moveX);
+    mouseY.set(moveY);
   };
 
   const handleMouseLeave = () => {
-    setMousePos({ x: 0, y: 0 });
+    mouseX.set(0);
+    mouseY.set(0);
   };
 
   const floatduration = 6;
@@ -51,8 +63,6 @@ export default function Home() {
       onMouseLeave={handleMouseLeave}
       id='home'
     >
-      
-      {/* Centered Portfolio Stack */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
         <div className="grid place-items-center w-full max-w-8xl homepos relative pointer-events-none">
           
@@ -60,11 +70,11 @@ export default function Home() {
             className="col-start-1 row-start-1 z-0 w-full"
             initial={{opacity:0,y:100}} animate={{opacity:1,y:0}} transition={{duration:1,delay:2.2,ease:"easeOut"}}
           >
-            <img 
+            <motion.img 
               src={myProfilename} 
               alt="Solid Name" 
-              className="col-start-1 row-start-1 z-0 w-full object-contain transition-transform duration-200 ease-out" 
-              style={{ transform: `translate(${mousePos.x * -1}px, ${mousePos.y * -1}px)` }}
+              className="col-start-1 row-start-1 z-0 w-full object-contain" 
+              style={{ x: nameSolidX, y: nameSolidY }}
             />
           </motion.div>
           
@@ -72,11 +82,11 @@ export default function Home() {
             className="col-start-1 row-start-1 z-10 pointer-events-auto"
             initial={{opacity:0,y:100}} animate={{opacity:1,y:0}} transition={{duration:1,delay:2.5,ease:"easeOut"}}
           >
-            <img 
+            <motion.img 
               src={myProfileImage} 
               alt="Aayush" 
-              className="col-start-1 row-start-1 z-10 object-cover object-top mephoto transition-transform duration-200 ease-out translate-y-5" 
-              style={{ transform: `translate(${mousePos.x * 0.5}px, calc(-120px + ${mousePos.y * 0.5}px))` }} 
+              className="col-start-1 row-start-1 z-10 object-cover object-top mephoto translate-y-5" 
+              style={{ x: photoX, y: photoY }} 
             />
           </motion.div>
           
@@ -84,18 +94,16 @@ export default function Home() {
             className="col-start-1 row-start-1 z-20 w-full pointer-events-none"
             initial={{opacity:0,y:100}} animate={{opacity:1,y:0}} transition={{duration:1,delay:2.7,ease:"easeOut"}}
           >
-            <img 
+            <motion.img 
               src={myProfilenamestroke} 
               alt="Stroke Name" 
-              className="col-start-1 row-start-1 z-12 w-full object-contain pointer-events-none transition-transform duration-200 ease-out" 
-              style={{ transform: `translate(${mousePos.x * 0.2}px, ${mousePos.y * 0.2}px)` }}
+              className="col-start-1 row-start-1 z-12 w-full object-contain pointer-events-none" 
+              style={{ x: nameStrokeX, y: nameStrokeY }}
             />
           </motion.div>
 
         </div>
       </div>
-
-      {/* Floating Images Wrapper */}
       <div className="absolute inset-0 pointer-events-none">
         {floatImages.map((imgSrc, index) => (
 
@@ -107,18 +115,24 @@ export default function Home() {
             <motion.img
               src={imgSrc}
               alt="Floating Element"
-              className='w-20 h-20 object-cover'
+              className='w-20 h-20 object-cover drop-shadow-[0_20px_20px_rgba(0,0,0,0.8)]'
 
               animate={{
                 y: [0, -20, 0],
+                rotateZ: [-3, 3, -3],
               }}
               transition={{
-                /* THE FIX: Applying the loop specifically to 'y' allows hover scaling to work perfectly! */
+                /* THE FIX: Applying the loop specifically allows hover scaling to work perfectly! */
                 y: {
                   duration: floatduration,
                   ease: "easeInOut",
                   repeat: Infinity,
                   delay: index * 1.5,
+                },
+                rotateZ: {
+                  duration: floatduration * 1.5,
+                  ease: "easeInOut",
+                  repeat: Infinity,
                 }
               }}
               whileHover={{ scale: 1.15, cursor: "grab" }}
