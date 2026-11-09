@@ -7,6 +7,7 @@ import About from "./pages/About";
 import Projects from "./pages/Projects";
 import PreLoader from "./pages/PreLoader";
 import Navbar from "./Navbar";
+import Snowflakes from "./components/Snowflakes";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -38,6 +39,7 @@ function App() {
 
   return (
     <>
+      <Snowflakes />
 
       <AnimatePresence mode="wait">
         {isLoading && <PreLoader key="preloader" />}
